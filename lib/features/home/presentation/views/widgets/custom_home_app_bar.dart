@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frutes_app/core/helper/get_user.dart';
-import 'package:frutes_app/core/utils/app_images.dart';
+import 'package:frutes_app/core/utils/app_colors.dart';
 import 'package:frutes_app/core/utils/app_text_styles.dart';
 import 'package:frutes_app/core/widgets/notification_widget.dart';
 
@@ -28,7 +28,15 @@ class CustomHomeAppBar extends StatelessWidget {
 
     return ListTile(
       trailing: NotificationWidget(),
-      leading: Image.asset(Assets.assetsImagesProfileImage),
+      leading: CircleAvatar(
+        radius: 26, 
+        backgroundColor: AppColors.primaryColor, 
+        child: CircleAvatar(
+          radius: 24, 
+          backgroundImage: NetworkImage(getUser().imageUrl!),
+          backgroundColor: Colors.grey[200], 
+        ),
+      ),
       title: Text(
         getTime(),
         textAlign: TextAlign.right,

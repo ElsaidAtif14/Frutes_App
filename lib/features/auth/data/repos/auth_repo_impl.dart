@@ -84,19 +84,18 @@ class AuthRepoImpl extends AuthRepo {
     User? user;
     try {
       user = await firebaseAuthServices.signInWithGoogle();
-      var userEntity = UserModel.fromFirebaseUser(user);
-      // await addUserData(user: userEnity);
-      await saveUserData(user: userEntity);
+      UserEntity userEntity = UserModel.fromFirebaseUser(user);
 
       var isUserExist = await databaseService.isDataExists(
         path: BackendEndpoint.isUserExists,
         documentId: user.uid,
       );
       if (isUserExist) {
-        await getUserData(uId: user.uid);
+        userEntity = await _getUpdatedSocialUserData(userEntity);
       } else {
         await addUserData(user: userEntity);
       }
+      await saveUserData(user: userEntity);
       return right(userEntity);
     } on CustomException catch (e) {
       await deleteUser(user);
@@ -113,18 +112,17 @@ class AuthRepoImpl extends AuthRepo {
     User? user;
     try {
       user = await firebaseAuthServices.signInWithFacebook();
-      var userEntity = UserModel.fromFirebaseUser(user);
-      await saveUserData(user: userEntity);
-      await addUserData(user: userEntity);
+      UserEntity userEntity = UserModel.fromFirebaseUser(user);
       var isUserExist = await databaseService.isDataExists(
         path: BackendEndpoint.isUserExists,
         documentId: user.uid,
       );
       if (isUserExist) {
-        await getUserData(uId: user.uid);
+        userEntity = await _getUpdatedSocialUserData(userEntity);
       } else {
         await addUserData(user: userEntity);
       }
+      await saveUserData(user: userEntity);
       return right(userEntity);
     } on CustomException catch (e) {
       await deleteUser(user);
@@ -171,5 +169,18 @@ class AuthRepoImpl extends AuthRepo {
   Future saveUserData({required UserEntity user}) async {
     var jsonData = jsonEncode(UserModel.fromEntity(user).toMap());
     await Prefs.setString(kUserData, jsonData);
+  }
+
+  Future<UserEntity> _getUpdatedSocialUserData(UserEntity firebaseUser) async {
+    final savedUser = await getUserData(uId: firebaseUser.uId);
+    final savedImageUrl = savedUser.imageUrl ?? '';
+    final firebaseImageUrl = firebaseUser.imageUrl ?? '';
+
+    if (savedImageUrl.isEmpty && firebaseImageUrl.isNotEmpty) {
+      await addUserData(user: firebaseUser);
+      return firebaseUser;
+    }
+
+    return savedUser;
   }
 }

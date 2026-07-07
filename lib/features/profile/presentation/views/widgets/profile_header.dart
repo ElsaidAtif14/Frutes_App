@@ -9,26 +9,38 @@ class ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final user = getUser();
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final avatarBgColor = isDarkMode ? Colors.grey[700] : Colors.grey[300];
-    final circleContainerColor = isDarkMode ? const Color(0xFF2A2A2A) : const Color(0xffF9F9F9);
-    final nameTextColor = isDarkMode ? Colors.grey[100] : const Color(0xff131F46);
-    final emailTextColor = isDarkMode ? Colors.grey[500] : const Color(0xff888FA0);
-    
+    final circleContainerColor = isDarkMode
+        ? const Color(0xFF2A2A2A)
+        : const Color(0xffF9F9F9);
+    final nameTextColor = isDarkMode
+        ? Colors.grey[100]
+        : const Color(0xff131F46);
+    final emailTextColor = isDarkMode
+        ? Colors.grey[500]
+        : const Color(0xff888FA0);
+    final imageUrl = user.imageUrl;
+    final hasImage = imageUrl != null && imageUrl.isNotEmpty;
+
     return Row(
       children: [
         Stack(
           clipBehavior: Clip.none,
           alignment: AlignmentDirectional.bottomCenter,
           children: [
-             CircleAvatar(
+            CircleAvatar(
               radius: 36,
               backgroundColor: avatarBgColor,
-              child: Icon(
-                Icons.person,
-                color: isDarkMode ? Colors.grey[400] : Colors.black,
-                size: 36,
-              ),
+              backgroundImage: hasImage ? NetworkImage(imageUrl) : null,
+              child: hasImage
+                  ? null
+                  : Icon(
+                      Icons.person,
+                      color: isDarkMode ? Colors.grey[400] : Colors.black,
+                      size: 36,
+                    ),
             ),
             Positioned(
               bottom: -7,
@@ -51,15 +63,13 @@ class ProfileHeader extends StatelessWidget {
         Column(
           children: [
             Text(
-              getUser().name,
+              user.name,
               style: TextStyles.bold13.copyWith(color: nameTextColor),
             ),
             Gap(2),
             Text(
-              getUser().email,
-              style: TextStyles.regular13.copyWith(
-                color: emailTextColor,
-              ),
+              user.email,
+              style: TextStyles.regular13.copyWith(color: emailTextColor),
             ),
           ],
         ),
