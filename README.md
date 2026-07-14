@@ -1,3 +1,5 @@
+# Frutes App 🍎🥕
+
 ### 📱 App Screenshots
 
 | Splash Screen | Sign In | Sign Up |
@@ -11,7 +13,6 @@
 | Order Details | Order Confirm | Profile |
 | :-: | :-: | :-: |
 | <img src="https://github.com/user-attachments/assets/013245be-7436-495d-b455-e3990293e74f" width="220"> | <img src="https://github.com/user-attachments/assets/e696d3de-6a00-4dab-a164-3cb40b846c2c" width="220"> | <img src="https://github.com/user-attachments/assets/d4010afe-ae13-4816-99c5-59ed3cfb0d4e" width="220"> |
-# Frutes App 🍎🥕
 
 Frutes App is a Flutter-based fruit ordering application that provides a seamless shopping experience for fresh produce delivery.
 The app is built using clean architecture concepts with Firebase integration for user authentication and data management.
