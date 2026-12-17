@@ -55,4 +55,4 @@ The app is built using clean architecture concepts with Firebase integration for
 - Data (Models & Data Sources)
 
 ## 📂 Project Structure
-"# Frutes_App" 
+"# Frutes_App"

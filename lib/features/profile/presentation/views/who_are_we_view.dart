@@ -1,19 +1,26 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/core/utils/app_text_styles.dart';
 import 'package:frutes_app/core/widgets/custom_app_bar.dart';
+import 'package:frutes_app/generated/l10n.dart';
 
 class WhoAreWeView extends StatelessWidget {
   const WhoAreWeView({super.key});
   static const routeName = 'whoarewe';
+
   @override
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final cardColor = isDarkMode ? const Color(0xFF2A2A2A) : Colors.white;
     final textColor1 = isDarkMode ? Colors.grey[400] : const Color(0xff949D9E);
     final textColor2 = isDarkMode ? Colors.grey[300] : const Color(0xff4E5556);
+    final strings = S.of(context);
 
     return Scaffold(
-      appBar: customAppBar(context, title: 'من نحن', showNotification: false),
+      appBar: customAppBar(
+        context,
+        title: strings.whoAreWe,
+        showNotification: false,
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(18),
@@ -29,7 +36,7 @@ class WhoAreWeView extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    'تطبيق "فروتيز" يقدّم لك تجربة فريدة لاختيار وطلب أفضل الفواكه الطازجة والعصائر الطبيعية. يمكنك تصفح مجموعتنا الكبيرة من الفواكه المحلية والمستوردة، واختيار ما يناسب ذوقك.',
+                    strings.whoAreWeParagraph1,
                     style: TextStyles.semiBold13.copyWith(
                       color: textColor1,
                       height: 1.6,
@@ -37,7 +44,7 @@ class WhoAreWeView extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'نحن نحرص على تقديم منتجات ذات جودة عالية، مع إمكانية متابعة حالة الطلب حتى باب منزلك. كما يوفّر التطبيق عروضًا مميزة يوميًا على تشكيلة واسعة من الفواكه الموسمية والعصائر الطازجة.',
+                    strings.whoAreWeParagraph2,
                     style: TextStyles.semiBold13.copyWith(
                       color: textColor2,
                       height: 1.6,
@@ -45,7 +52,7 @@ class WhoAreWeView extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'تطبيق "فروتيز" يسهل عليك اختيار الفواكه حسب الفئة أو النوع، ويوفّر توصيات يومية حسب اختياراتك السابقة. سواء كنت تبحث عن الفواكه الطازجة أو العصائر الطبيعية، ستجد كل ما تحتاجه هنا.',
+                    strings.whoAreWeParagraph3,
                     style: TextStyles.semiBold13.copyWith(
                       color: textColor1,
                       height: 1.6,
@@ -53,7 +60,7 @@ class WhoAreWeView extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'يمكنك مشاركة طلباتك مع الأصدقاء والعائلة، والاستمتاع بالعروض الموسمية الحصرية. نحن نهتم بتجربة المستخدم ونسعى لجعل عملية التسوّق سهلة وسريعة.',
+                    strings.whoAreWeParagraph4,
                     style: TextStyles.semiBold13.copyWith(
                       color: textColor2,
                       height: 1.6,
@@ -61,7 +68,7 @@ class WhoAreWeView extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'ابدأ اليوم واستمتع بأفضل مجموعة فواكه وعصائر طازجة يتم توصيلها مباشرة إلى منزلك بأعلى جودة وسرعة.',
+                    strings.whoAreWeParagraph5,
                     style: TextStyles.semiBold13.copyWith(
                       color: textColor1,
                       height: 1.6,

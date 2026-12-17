@@ -1,15 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 
 class ProfileLanguageItem extends StatelessWidget {
   final String title;
   final String currentLang;
   final String icon;
+  final VoidCallback onTap;
 
   const ProfileLanguageItem({
     super.key,
     required this.title,
-    required this.currentLang, required this.icon,
+    required this.currentLang,
+    required this.icon,
+    required this.onTap,
   });
 
   @override
@@ -18,8 +21,10 @@ class ProfileLanguageItem extends StatelessWidget {
     final textColor = isDarkMode ? Colors.grey.shade300 : Colors.grey;
     final langColor = isDarkMode ? Colors.grey.shade100 : Colors.black;
     final iconColor = isDarkMode ? Colors.grey.shade400 : Colors.grey.shade600;
-    final dividerColor = isDarkMode ? const Color(0xFF333333) : const Color(0xffF2F3F3);
-    
+    final dividerColor = isDarkMode
+        ? const Color(0xFF333333)
+        : const Color(0xffF2F3F3);
+
     return Column(
       children: [
         ListTile(
@@ -27,10 +32,11 @@ class ProfileLanguageItem extends StatelessWidget {
           visualDensity: VisualDensity.compact,
           minLeadingWidth: 0,
           contentPadding: EdgeInsets.zero,
-          leading: SvgPicture.asset(icon, colorFilter: ColorFilter.mode(
-            iconColor,
-            BlendMode.srcIn,
-          )),
+          onTap: onTap,
+          leading: SvgPicture.asset(
+            icon,
+            colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
+          ),
           title: Text(title, style: TextStyle(color: textColor)),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,

@@ -113,8 +113,13 @@ class FirebaseAuthServices {
       return (await FirebaseAuth.instance.signInWithCredential(
         credential,
       )).user!;
-    } catch (e) {
-      log("Exception in FirebaseAuthService.signInWithGoogle: ${e.toString()}");
+    } catch (error, stackTrace) {
+      log(
+        'Google sign-in failed',
+        name: 'FirebaseAuthServices.signInWithGoogle',
+        error: error,
+        stackTrace: stackTrace,
+      );
 
       throw CustomException('لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.');
     }
@@ -146,9 +151,12 @@ class FirebaseAuthServices {
           'فشل تسجيل الدخول عبر فيسبوك: ${loginResult.message}',
         );
       }
-    } catch (e) {
+    } catch (error, stackTrace) {
       log(
-        "Exception in FirebaseAuthService.signInWithFacebook: ${e.toString()}",
+        'Facebook sign-in failed',
+        name: 'FirebaseAuthServices.signInWithFacebook',
+        error: error,
+        stackTrace: stackTrace,
       );
       throw CustomException('لقد حدث خطأ ما. الرجاء المحاولة مرة اخرى.');
     }

@@ -1,5 +1,5 @@
 import 'package:dots_indicator/dots_indicator.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/constants.dart';
 import 'package:frutes_app/core/services/shared_preferences_singleton.dart';
 import 'package:frutes_app/core/utils/app_colors.dart';

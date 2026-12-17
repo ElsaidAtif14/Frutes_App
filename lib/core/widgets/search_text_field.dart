@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:frutes_app/core/utils/app_images.dart';
 import 'package:frutes_app/core/utils/app_text_styles.dart';
+import 'package:frutes_app/generated/l10n.dart';
 
 class SearchTextField extends StatelessWidget {
   const SearchTextField({super.key, this.onChanged, this.controller});
@@ -59,7 +60,7 @@ class SearchTextField extends StatelessWidget {
           hintStyle: TextStyles.regular13.copyWith(
             color: isDark ? Colors.grey.shade400 : const Color(0xFF949D9E),
           ),
-          hintText: 'ابحث عن.......',
+          hintText: S.of(context).searchHint,
           filled: true,
           fillColor: isDark ? const Color(0xFF2A2A2A) : Colors.white,
           border: buildBorder(isDark),

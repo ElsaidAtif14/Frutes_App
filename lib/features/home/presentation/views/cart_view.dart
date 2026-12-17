@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frutes_app/features/home/presentation/cubits/cart_item_cubit/cart_item_cubit.dart';
 import 'package:frutes_app/features/home/presentation/views/widgets/cart_view_body.dart';

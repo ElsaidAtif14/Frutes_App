@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:frutes_app/core/utils/app_colors.dart';
@@ -7,6 +7,7 @@ import 'package:frutes_app/features/home/doamin/entites/cart_entity/cart_item_en
 import 'package:frutes_app/features/home/presentation/cubits/cart_cubits/cart_cubit.dart';
 import 'package:frutes_app/features/home/presentation/cubits/cart_item_cubit/cart_item_cubit.dart';
 import 'package:frutes_app/features/home/presentation/views/widgets/cart_item_action_buttons.dart';
+import 'package:frutes_app/generated/l10n.dart'; // تأكد من استيراد ملف الـ S
 import '../../../../../core/utils/app_images.dart';
 import '../../../../../core/utils/app_text_styles.dart';
 
@@ -53,16 +54,15 @@ class CartItem extends StatelessWidget {
                         GestureDetector(
                           onTap: () {
                             context.read<CartCubit>().removeCartItem(
-                              cartItemEntity,
-                            );
+                                  cartItemEntity,
+                                );
                           },
                           child: SvgPicture.asset(Assets.assetsImagesTrash),
                         ),
                       ],
                     ),
                     Text(
-                      '${cartItemEntity.calculateTotalWeight()} كم',
-                      textAlign: TextAlign.right,
+                      S.of(context).weightKg(cartItemEntity.calculateTotalWeight().toString()),
                       style: TextStyles.regular13.copyWith(
                         color: AppColors.secondaryColor,
                       ),
@@ -72,7 +72,7 @@ class CartItem extends StatelessWidget {
                         CartItemActionButtons(cartItemEntity: cartItemEntity),
                         const Spacer(),
                         Text(
-                          '${cartItemEntity.calculateTotalPrice()} جنيه ',
+                          S.of(context).priceWithCurrency(cartItemEntity.calculateTotalPrice().toString()),
                           style: TextStyles.bold16.copyWith(
                             color: AppColors.secondaryColor,
                           ),

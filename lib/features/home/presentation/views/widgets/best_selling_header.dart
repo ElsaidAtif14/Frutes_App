@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/core/utils/app_text_styles.dart';
 import 'package:frutes_app/features/best_selling_fruits/presentation/views/best_selling_view.dart';
+import 'package:frutes_app/generated/l10n.dart';
 
 class BestSellingHeader extends StatelessWidget {
   const BestSellingHeader({super.key, this.visibleMore = true});
@@ -10,8 +11,8 @@ class BestSellingHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Text(
-          'الأكثر مبيعًا',
+        Text(
+          S.of(context).bestSelling,
           textAlign: TextAlign.right,
           style: TextStyles.bold16,
         ),
@@ -22,7 +23,7 @@ class BestSellingHeader extends StatelessWidget {
             onTap: () =>
                 Navigator.pushNamed(context, BestSellingView.routeName),
             child: Text(
-              'المزيد',
+              S.of(context).more,
               textAlign: TextAlign.center,
               style: TextStyles.regular13.copyWith(
                 color: const Color(0xFF949D9E),

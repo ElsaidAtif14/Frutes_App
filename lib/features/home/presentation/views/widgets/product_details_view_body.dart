@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/core/entites/product_entity.dart';
 import 'package:frutes_app/features/home/presentation/views/widgets/product_attributes_grid.dart';
 import 'package:frutes_app/features/home/presentation/views/widgets/product_header.dart';
