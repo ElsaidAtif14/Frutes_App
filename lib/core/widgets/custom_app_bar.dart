@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/core/widgets/notification_widget.dart';
 
 import '../utils/app_text_styles.dart';

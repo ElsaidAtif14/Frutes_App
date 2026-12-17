@@ -59,6 +59,9 @@ dependencies:
   skeletonizer: ^2.1.2
   uuid: ^4.5.3
 
+  material_ui: any
+  meta: any
+  cupertino_ui: any
 dev_dependencies:
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0

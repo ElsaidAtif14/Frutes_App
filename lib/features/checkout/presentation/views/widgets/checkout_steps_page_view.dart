@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/features/checkout/presentation/views/widgets/address_input_section.dart';
 import 'package:frutes_app/features/checkout/presentation/views/widgets/payment_section.dart';
 import 'package:frutes_app/features/checkout/presentation/views/widgets/shipping_section.dart';

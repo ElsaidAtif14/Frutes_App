@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/features/home/presentation/views/widgets/featured_item.dart';
 
 class FeaturedList extends StatelessWidget {

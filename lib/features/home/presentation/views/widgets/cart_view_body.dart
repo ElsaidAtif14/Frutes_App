@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frutes_app/constants.dart';
 import 'package:frutes_app/core/widgets/custom_app_bar.dart';
@@ -6,6 +6,7 @@ import 'package:frutes_app/features/home/presentation/cubits/cart_cubits/cart_cu
 import 'package:frutes_app/features/home/presentation/views/widgets/car_items_list.dart';
 import 'package:frutes_app/features/home/presentation/views/widgets/cart_header.dart';
 import 'package:frutes_app/features/home/presentation/views/widgets/custom_cart_buttom.dart';
+import 'package:frutes_app/generated/l10n.dart';
 import 'package:gap/gap.dart';
 
 class CartViewBody extends StatelessWidget {
@@ -23,7 +24,7 @@ class CartViewBody extends StatelessWidget {
                   Gap(kTopPaddding),
                   customAppBar(
                     context,
-                    title: 'السلة',
+                    title: S.of(context).shoppingCart,
                     showBackButton: false,
                     showNotification: false,
                   ),

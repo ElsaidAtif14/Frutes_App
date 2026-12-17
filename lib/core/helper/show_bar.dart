@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/core/utils/app_colors.dart';
 
 void showBar(BuildContext context, String message, {Color? color}) {

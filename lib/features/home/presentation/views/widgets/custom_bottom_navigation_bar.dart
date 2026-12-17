@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/features/home/doamin/entites/bottom_navigation_bar_entity.dart';
 import 'package:frutes_app/features/home/presentation/views/widgets/naivgation_bar_item.dart';
 
@@ -41,7 +41,7 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
         ],
       ),
       child: Row(
-        children: bottomNavigationBarItems.asMap().entries.map((e) {
+        children: bottomNavigationBarItems(context).asMap().entries.map((e) {
           final index = e.key;
           final entity = e.value;
 

@@ -1,3 +1,6 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:frutes_app/generated/l10n.dart';
+
 import '../../../../core/utils/app_images.dart';
 
 class BottomNavigationBarEntity {
@@ -11,25 +14,27 @@ class BottomNavigationBarEntity {
   });
 }
 
-List<BottomNavigationBarEntity> get bottomNavigationBarItems => [
+List<BottomNavigationBarEntity> bottomNavigationBarItems(
+  BuildContext context,
+) => [
   BottomNavigationBarEntity(
     activeImage: Assets.assetsImagesVuesaxBoldHome,
     inActiveImage: Assets.assetsImagesVuesaxOutlineHome,
-    name: 'الرئيسية',
+    name: S.of(context).home,
   ),
   BottomNavigationBarEntity(
     activeImage: Assets.assetsImagesVuesaxBoldProducts,
     inActiveImage: Assets.assetsImagesVuesaxOutlineProducts,
-    name: 'المنتجات',
+    name: S.of(context).products,
   ),
   BottomNavigationBarEntity(
     activeImage: Assets.assetsImagesVuesaxBoldShoppingCart,
     inActiveImage: Assets.assetsImagesVuesaxOutlineShoppingCart,
-    name: 'سلة التسوق',
+    name: S.of(context).shoppingCart,
   ),
   BottomNavigationBarEntity(
     activeImage: Assets.assetsImagesVuesaxBoldUser,
     inActiveImage: Assets.assetsImagesVuesaxOutlineUser,
-    name: 'حسابي',
+    name: S.of(context).account,
   ),
 ];

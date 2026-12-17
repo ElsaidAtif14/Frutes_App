@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/features/checkout/presentation/views/widgets/active_step_item.dart';
 import 'package:frutes_app/features/checkout/presentation/views/widgets/in_active_step_item.dart';
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/features/splach/presentation/views/widgets/splach_view_body.dart';
 
 class SplachView extends StatelessWidget {

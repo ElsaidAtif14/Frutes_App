@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frutes_app/features/checkout/domain/entites/order_entity.dart';
 import 'package:frutes_app/features/checkout/presentation/views/widgets/shipping_item.dart';

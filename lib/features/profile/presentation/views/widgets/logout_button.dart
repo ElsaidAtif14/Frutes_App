@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:frutes_app/core/services/firebase_auth_services.dart';
 import 'package:frutes_app/core/utils/app_images.dart';
 import 'package:frutes_app/core/utils/app_text_styles.dart';
 import 'package:frutes_app/core/widgets/custom_button.dart';
 import 'package:frutes_app/features/auth/presentation/views/signin_view.dart';
+import 'package:frutes_app/generated/l10n.dart';
 import 'package:gap/gap.dart';
 
 class LogoutButton extends StatelessWidget {
@@ -12,10 +13,7 @@ class LogoutButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // نستخدم ألوان الثيم التي قمنا بتعريفها
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-
-    // الألوان للزر الخارجي (الذي يضغط عليه المستخدم)
     final outerBtnColor = isDarkMode
         // ignore: deprecated_member_use
         ? const Color(0xFF1B5E37).withOpacity(0.2)
@@ -29,11 +27,9 @@ class LogoutButton extends StatelessWidget {
         showDialog(
           context: context,
           builder: (BuildContext context) {
-            // نأخذ إعدادات الدايلوج من الثيم
             final dialogTheme = Theme.of(context).dialogTheme;
 
             return Dialog(
-              // لا نضع خلفية هنا، نترك الثيم يتحكم
               insetPadding: const EdgeInsets.all(20),
               child: Container(
                 width: double.infinity,
@@ -54,16 +50,16 @@ class LogoutButton extends StatelessWidget {
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize:
-                        MainAxisSize.min, // هذا هو السر في جعل الارتفاع مرناً
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
-                        child: Icon(Icons.close)),
+                        child: const Icon(Icons.close),
+                      ),
                       const Gap(8),
                       Center(
                         child: Text(
-                          'هل ترغب في تسجيل الخروج ؟',
+                          S.of(context).logoutQuestion,
                           style: TextStyles.bold16.copyWith(
                             color: Theme.of(context).textTheme.bodyLarge?.color,
                           ),
@@ -82,14 +78,14 @@ class LogoutButton extends StatelessWidget {
                                   (route) => false,
                                 );
                               },
-                              text: 'تأكيد',
+                              text: S.of(context).confirm,
                             ),
                           ),
                           const Gap(12),
                           Expanded(
                             child: CustomButton(
                               onPressed: () => Navigator.pop(context),
-                              text: 'لا أرغب',
+                              text: S.of(context).cancel,
                               color: isDarkMode
                                   ? const Color(0xFF3A3A3A)
                                   : const Color(0xFFF2F3F3),
@@ -109,7 +105,6 @@ class LogoutButton extends StatelessWidget {
         );
       },
       child: Container(
-        // ... كود الزر الخارجي كما هو ...
         padding: const EdgeInsets.symmetric(vertical: 12),
         width: double.infinity,
         decoration: BoxDecoration(
@@ -120,7 +115,7 @@ class LogoutButton extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             Text(
-              'تسجيل الخروج',
+              S.of(context).logout,
               style: TextStyles.semiBold13.copyWith(color: outerTextColor),
             ),
             Positioned(

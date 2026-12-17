@@ -3,9 +3,10 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  facebook_auth_desktop
+  firebase_core
   cloud_firestore
   firebase_auth
-  firebase_core
   flutter_inappwebview_windows
   flutter_secure_storage_windows
 )

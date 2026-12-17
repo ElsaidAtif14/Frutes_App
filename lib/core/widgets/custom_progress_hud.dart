@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/core/utils/app_colors.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 

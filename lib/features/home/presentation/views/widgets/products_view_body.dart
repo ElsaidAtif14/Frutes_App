@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frutes_app/constants.dart';
 import 'package:frutes_app/core/cubits/products_cubit/products_cubit.dart';
@@ -6,6 +6,7 @@ import 'package:frutes_app/core/widgets/custom_app_bar.dart';
 import 'package:frutes_app/core/widgets/search_text_field.dart';
 import 'package:frutes_app/features/home/presentation/views/widgets/products_grid_view_bloc_builder.dart';
 import 'package:frutes_app/features/home/presentation/views/widgets/products_view_header.dart';
+import 'package:frutes_app/generated/l10n.dart';
 import 'package:gap/gap.dart';
 
 class ProductsViewBody extends StatefulWidget {
@@ -41,7 +42,7 @@ class _ProductsViewBodyState extends State<ProductsViewBody> {
                     Gap(kTopPaddding),
                     customAppBar(
                       context,
-                      title: 'المنتجات',
+                      title: S.of(context).products,
                       showBackButton: false,
                     ),
                     Gap(kTopPaddding),

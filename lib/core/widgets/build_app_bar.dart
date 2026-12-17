@@ -1,5 +1,5 @@
 // ignore: strict_top_level_inference
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:frutes_app/core/utils/app_text_styles.dart';
 
 // ignore: strict_top_level_inference
