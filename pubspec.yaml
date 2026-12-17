@@ -119,3 +119,6 @@ flutter_assets:
   filename: app_images.dart
 flutter_intl:
   enabled: true
+
+dependency_overrides:
+  flutter_inappwebview: 6.2.0-beta.3
